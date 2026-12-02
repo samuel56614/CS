@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터활용능력 2급 필기 CBT 예상 모의고사 & 오답 변형 훈련소</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-badge {
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    .badge-count {
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Home / Mode Select */
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h1 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: #dbeafe;
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .mode-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .mode-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .mode-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      border-color: #cbd5e1;
+    }
+
+    .btn-warning {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-warning:hover {
+      background: #b45309;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Exam Layout */
+    .exam-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .exam-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subject-pill {
+      background: #e0e7ff;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .q-topic {
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .q-table-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Malgun Gothic', monospace;
+      font-size: 0.9rem;
+    }
+
+    .excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      background: #fff;
+    }
+
+    .excel-table th {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+    }
+
+    .excel-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.12s;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: #f8fafc;
+    }
+
+    .option-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-num {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 22px;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-status {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .exp-status.ok { color: var(--success); }
+    .exp-status.no { color: var(--danger); }
+
+    .exp-body {
+      font-size: 0.94rem;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+
+    .exp-tip {
+      margin-top: 12px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    .variant-banner {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* OMR Sidebar */
+    .omr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 84px;
+    }
+
+    .omr-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .omr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .omr-cell {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .omr-cell.current {
+      border: 2px solid var(--primary);
+      font-weight: 800;
+    }
+
+    .omr-cell.solved-ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .omr-cell.solved-no {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .omr-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Wrong Note & Variant Modal/View */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .wrong-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .wrong-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .variant-box {
+      margin-top: 16px;
+      padding: 18px;
+      background: #fefce8;
+      border: 1.5px solid #facc15;
+      border-radius: 10px;
+    }
+
+    /* Stats View */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .pass-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .pass-ok { background: var(--success-bg); color: var(--success); }
+    .pass-no { background: var(--danger-bg); color: var(--danger); }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CBT 실전</span>
+    <span>컴퓨터활용능력 2급 필기 훈련소</span>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-view="home" onclick="switchView('home')">모의고사 선택</button>
+    <button class="nav-btn" data-view="exam" onclick="switchView('exam')">문제 풀기</button>
+    <button class="nav-btn" data-view="wrong" onclick="switchView('wrong')">
+      오답 & 변형훈련 <span class="badge-count" id="wrongBadge">0</span>
+    </button>
+    <button class="nav-btn" data-view="stats" onclick="switchView('stats')">합격 예측 통계</button>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- 1. HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="hero-card">
+      <h1>대한상공회의소 최신 기출 변형 CBT 모의고사</h1>
+      <p>Windows 11 및 Excel 2021 최신 출제기준을 반영한 기출 변형 문제은행입니다. 보기 클릭 즉시 정답과 상세 해설이 제공되며, 틀린 문제는 자동 기록되어 1:1 유사 변형 문제로 반복 숙달할 수 있습니다.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">✓ 1과목 컴퓨터 일반 (20문항)</span>
+        <span class="hero-tag">✓ 2과목 스프레드시트 일반 (20문항)</span>
+        <span class="hero-tag">✓ 즉시 채점 & 핵심 요약 해설</span>
+        <span class="hero-tag">✓ 오답 자동 저장 & 쌍둥이 변형 문제</span>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-card">
+        <div>
+          <span class="mode-tag">실전 동일 환경</span>
+          <h3>실전 모의고사 (40문항 / 40분)</h3>
+          <p>1과목(20문항) + 2과목(20문항) 전 범위를 실제 시험과 동일한 문항 수와 제한시간으로 응시합니다.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startExam('full')">실전 모의고사 시작</button>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <span class="mode-tag">단기 집중</span>
+          <h3>핵심 빈출 미니 모의고사 (10문항)</h3>
+          <p>시험 직전 빠르게 감각을 끌어올릴 수 있도록 가장 출제 빈도가 높은 핵심 10문항만 엄선했습니다.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startExam('mini')">10문항 바로 풀기</button>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <span class="mode-tag">과목별 약점 보완</span>
+          <h3>1과목: 컴퓨터 일반 집중 (20문항)</h3>
+          <p>Windows 11 기능, 네트워크/보안, 하드웨어, 멀티미디어 등 1과목 기출 변형 문제를 집중 공략합니다.</p>
+        </div>
+        <button class="btn btn-outline" onclick="startExam('sub1')">1과목만 풀기</button>
+      </div>
+
+      <div class="mode-card">
+        <div>
+          <span class="mode-tag">과목별 약점 보완</span>
+          <h3>2과목: 스프레드시트 집중 (20문항)</h3>
+          <p>함수(VLOOKUP, INDEX, IF 등), 셀 참조, 차트, 피벗 테이블, 데이터 분석 도구를 집중 훈련합니다.</p>
+        </div>
+        <button class="btn btn-outline" onclick="startExam('sub2')">2과목만 풀기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EXAM VIEW -->
+  <section id="view-exam" class="view">
+    <div class="exam-topbar">
+      <div class="exam-title-group">
+        <span class="subject-pill" id="examModeTitle">실전 모의고사</span>
+        <span id="examProgressText" style="font-weight:600; color:#475569;">1 / 40 문항</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="timer-box">
+          <span>⏱</span>
+          <span id="timerDisplay">40:00</span>
+          <button class="btn btn-outline" style="padding:3px 8px; font-size:0.78rem;" onclick="toggleTimer()" id="timerToggleBtn">일시정지</button>
+        </div>
+        <button class="btn btn-danger" onclick="finishExam()">시험 종료 & 결과보기</button>
+      </div>
+    </div>
+
+    <div class="exam-grid">
+      <!-- Question Main -->
+      <div class="question-card">
+        <div class="q-meta">
+          <span class="q-topic" id="qTopic">1과목 > 운영체제</span>
+          <span id="qSource">최신 기출 변형</span>
+        </div>
+
+        <div class="q-text" id="qText">문제를 불러오는 중...</div>
+        <div id="qExtraBox"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Immediate Feedback & Explanation -->
+        <div class="explanation-box" id="explanationBox">
+          <div class="exp-header">
+            <span class="exp-status" id="expStatus">정답입니다!</span>
+            <span style="font-size:0.85rem; color:#64748b;" id="expAnswerLabel">정답: ①</span>
+          </div>
+          <div class="exp-body" id="expBody"></div>
+          <div class="exp-tip" id="expTip"></div>
+
+          <!-- Variant Trigger when wrong -->
+          <div class="variant-banner" id="variantBanner" style="display:none;">
+            <div>
+              <strong style="color:#92400e;">틀린 문제는 오답노트에 자동 저장되었습니다!</strong>
+              <div style="font-size:0.85rem; color:#78350f;">같은 개념의 조건·보기를 바꾼 쌍둥이 변형 문제를 바로 풀어보시겠습니까?</div>
+            </div>
+            <button class="btn btn-warning" onclick="openInlineVariant()">🔄 유사 변형 문제 바로 풀기</button>
+          </div>
+
+          <!-- Inline Variant Box -->
+          <div class="variant-box" id="inlineVariantBox" style="display:none;">
+            <div style="font-weight:700; color:#854d0e; margin-bottom:8px;">[1:1 쌍둥이 변형 문제]</div>
+            <div id="inlineVariantText" style="font-weight:700; margin-bottom:12px;"></div>
+            <div id="inlineVariantExtra"></div>
+            <div id="inlineVariantOptions" class="options-list"></div>
+            <div id="inlineVariantExp" style="margin-top:12px; font-size:0.9rem; display:none; padding:12px; background:#fff; border-radius:8px;"></div>
+          </div>
+        </div>
+
+        <div class="q-nav-footer">
+          <button class="btn btn-outline" onclick="prevQuestion()">◀ 이전 문제</button>
+          <button class="btn btn-primary" onclick="nextQuestion()">다음 문제 ▶</button>
+        </div>
+      </div>
+
+      <!-- OMR Sidebar -->
+      <aside class="omr-card">
+        <div class="omr-header">
+          <span>OMR 문항 현황판</span>
+          <span id="omrSolvedCount" style="color:var(--primary); font-size:0.85rem;">0/40 완료</span>
+        </div>
+        <div class="omr-legend">
+          <span><i class="dot" style="background:#22c55e;"></i>정답</span>
+          <span><i class="dot" style="background:#ef4444;"></i>오답</span>
+          <span><i class="dot" style="background:#cbd5e1;"></i>미풀이</span>
+        </div>
+        <div class="omr-grid" id="omrGrid"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="finishExam()">채점 결과 확인하기</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. WRONG NOTE & VARIANT TRAINING VIEW -->
+  <section id="view-wrong" class="view">
+    <div class="section-header">
+      <div>
+        <h2>오답 노트 & 1:1 유사 변형 문제 훈련</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">틀린 문항을 복습하고, 각 문항의 변형 문제를 완벽히 맞히면 오답 목록에서 졸업시킬 수 있습니다.</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="clearWrongNotes()">전체 초기화</button>
+      </div>
+    </div>
+    <div id="wrongListContainer"></div>
+  </section>
+
+  <!-- 4. STATS VIEW -->
+  <section id="view-stats" class="view">
+    <div class="section-header">
+      <div>
+        <h2>컴활 2급 필기 합격 예측 리포트</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">과목별 40점 이상(과락 면제) 및 전 과목 평균 60점 이상 시 합격입니다.</p>
+      </div>
+      <button class="btn btn-primary" onclick="startExam('full')">새 모의고사 응시하기</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">1과목: 컴퓨터 일반 (100점 환산)</div>
+        <div class="stat-value" id="statSub1Score">- 점</div>
+        <div id="statSub1Badge"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">2과목: 스프레드시트 일반 (100점 환산)</div>
+        <div class="stat-value" id="statSub2Score">- 점</div>
+        <div id="statSub2Badge"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">전체 평균 점수</div>
+        <div class="stat-value" id="statAvgScore">- 점</div>
+        <div id="statPassBadge"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">누적 오답 문항 수</div>
+        <div class="stat-value" id="statWrongTotal">0 문항</div>
+        <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">변형 문제로 약점 보완 가능</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <h3 style="margin-bottom:16px;">단원별 정답률 분석</h3>
+      <div id="topicBarsContainer"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ============================================================================
+// 최신 대한상공회의소 기출 변형 문제은행 (1과목 20문항 + 2과목 20문항 + 1:1 쌍둥이 변형문제)
+// ============================================================================
+const QUESTION_BANK = [
+  // ---------------- 1과목: 컴퓨터 일반 (1~20) ----------------
+  {
+    id: 101,
+    subject: 1,
+    topic: "1과목 > Windows 11 운영체제",
+    question: "Windows 11의 작업 표시줄 및 창 관리 기능에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "창의 최대화 단추 위에 마우스 포인터를 올리면 다양한 화면 분할 레이아웃(스냅 레이아웃)을 선택할 수 있다.",
+      "[Windows 로고 키] + [D]를 누르면 열려 있는 모든 창을 최소화하여 바탕 화면을 즉시 표시한다.",
+      "가상 데스크톱 기능을 사용하면 용도별로 여러 개의 바탕 화면을 만들어 작업을 분리할 수 있다.",
+      "작업 표시줄의 시작 단추 위치는 항상 화면 왼쪽 끝으로 고정되어 있으며 가운데로 변경할 수 없다."
+    ],
+    answer: 3,
+    explanation: "Windows 11에서는 작업 표시줄의 시작 단추 및 앱 아이콘 정렬 위치를 '가운데(기본값)' 또는 '왼쪽'으로 사용자가 자유롭게 변경할 수 있습니다.",
+    tip: "단축키 암기: [Win]+[D](바탕 화면 보기), [Win]+[Tab](작업 보기/가상 데스크톱), [Win]+[Z](스냅 레이아웃 열기)",
+    variant: {
+      question: "[변형] 다음 중 Windows 11에서 여러 창을 효율적으로 배치하고 전환하기 위한 단축키 연결이 옳지 않은 것은?",
+      options: [
+        "[Windows 로고 키] + [Z] : 현재 창의 스냅 레이아웃(화면 분할) 메뉴 열기",
+        "[Windows 로고 키] + [Tab] : 작업 보기 및 가상 데스크톱 전환 화면 열기",
+        "[Windows 로고 키] + [L] : 현재 사용자 계정을 잠그거나 계정 전환 화면 표시",
+        "[Windows 로고 키] + [E] : Windows 설정(Settings) 앱 창 바로 열기"
+      ],
+      answer: 3,
+      explanation: "[Windows 로고 키] + [E]는 '파일 탐색기(Explorer)'를 실행하는 단축키입니다. Windows 설정 앱을 여는 단축키는 [Windows 로고 키] + [I]입니다."
+    }
+  },
+  {
+    id: 102,
+    subject: 1,
+    topic: "1과목 > 파일 및 폴더 관리",
+    question: "Windows 11의 파일 탐색기에서 파일이나 폴더를 삭제할 때 휴지통에 보관되지 않고 영구 삭제되는 경우로 옳지 않은 것은?",
+    options: [
+      "파일을 선택한 상태에서 [Shift] + [Delete] 키를 눌러 삭제한 경우",
+      "USB 메모리 등 이동식 드라이브에 저장된 파일을 삭제한 경우",
+      "네트워크 드라이브에 연결된 공유 폴더의 파일을 삭제한 경우",
+      "로컬 드라이브(C:) 바탕 화면의 파일을 마우스 오른쪽 단추로 클릭하여 [삭제]를 선택한 경우"
+    ],
+    answer: 3,
+    explanation: "로컬 하드디스크(C:, D:)에 있는 파일을 일반적인 방법([Delete] 키 또는 우클릭 삭제)으로 지우면 휴지통에 임시 보관되므로 복원할 수 있습니다.",
+    tip: "휴지통을 거치지 않는 영구 삭제 4가지: ① [Shift]+[Delete] ② USB/외장 메모리 삭제 ③ 네트워크 드라이브 삭제 ④ 휴지통 속성에서 '파일을 휴지통에 버리지 않고 삭제할 때 바로 제거' 설정 시",
+    variant: {
+      question: "[변형] Windows 11의 [휴지통] 기능에 대한 설명으로 가장 옳은 것은?",
+      options: [
+        "휴지통에 있는 실행 파일(.exe)은 더블 클릭하여 휴지통 내부에서 바로 실행할 수 있다.",
+        "휴지통의 최대 크기는 드라이브별로 다르게 설정할 수 있다.",
+        "휴지통에서 파일을 삭제하면 삭제된 파일은 자동으로 백업 폴더로 이동된다.",
+        "휴지통에 보관된 파일은 하드디스크의 저장 공간을 전혀 차지하지 않는다."
+      ],
+      answer: 1,
+      explanation: "휴지통 속성에서 C: 드라이브, D: 드라이브 등 각 로컬 드라이브마다 독립적으로 최대 보관 용량(MB)을 지정할 수 있습니다. 휴지통 내부에서는 파일을 실행하거나 이름을 바꿀 수 없으며 복원만 가능합니다."
+    }
+  },
+  {
+    id: 103,
+    subject: 1,
+    topic: "1과목 > 컴퓨터 시스템/하드웨어",
+    question: "CPU와 주기억장치(RAM) 사이에 위치하여 두 장치 간의 속도 차이를 줄이고 시스템의 전체 처리 속도를 향상시키는 고속 메모리는?",
+    options: [
+      "캐시 메모리(Cache Memory)",
+      "가상 메모리(Virtual Memory)",
+      "플래시 메모리(Flash Memory)",
+      "연관 메모리(Associative Memory)"
+    ],
+    answer: 0,
+    explanation: "캐시 메모리(Cache Memory)는 처리 속도가 빠른 CPU와 상대적으로 느린 주기억장치(DRAM) 사이에서 자주 사용하는 명령어와 데이터를 임시 저장해 병목현상을 줄이는 고속 SRAM 기반 메모리입니다.",
+    tip: "속도 비교: 레지스터 > 캐시 메모리(SRAM) > 주기억장치(DRAM) > 보조기억장치(SSD/HDD)",
+    variant: {
+      question: "[변형] 보조기억장치(SSD/HDD)의 일부 공간을 마치 주기억장치(RAM)처럼 사용하여 실제 물리적 메모리 용량보다 큰 프로그램을 실행할 수 있게 해주는 메모리 관리 기법은?",
+      options: [
+        "버퍼 메모리(Buffer Memory)",
+        "가상 메모리(Virtual Memory)",
+        "캐시 메모리(Cache Memory)",
+        "ROM BIOS"
+      ],
+      answer: 1,
+      explanation: "가상 메모리(Virtual Memory)는 주기억장치의 용량 부족을 해결하기 위해 보조기억장치의 일부(페이징 파일)를 주기억장치처럼 활용하는 기법입니다."
+    }
+  },
+  {
+    id: 104,
+    subject: 1,
+    topic: "1과목 > 기억장치 및 입출력",
+    question: "비휘발성 메모리로 전력 공급이 중단되어도 데이터가 유지되며, 디지털 카메라, USB 드라이브, SSD 등에 널리 사용되는 기억장치는?",
+    options: [
+      "DRAM",
+      "SRAM",
+      "플래시 메모리(Flash Memory)",
+      "레지스터(Register)"
+    ],
+    answer: 2,
+    explanation: "플래시 메모리는 EEPROM의 일종으로 전원이 꺼져도 내용이 지워지지 않는 비휘발성 메모리이며, 블록 단위로 데이터를 빠르게 읽고 쓸 수 있어 SSD, USB, 스마트폰 저장장치에 사용됩니다.",
+    tip: "휘발성(전원 차단 시 소멸): RAM(DRAM, SRAM), 레지스터, 캐시 / 비휘발성(전원 차단 시 유지): ROM, 플래시 메모리, HDD, SSD",
+    variant: {
+      question: "[변형] 주기억장치에 사용되는 RAM 중 전원이 공급되는 동안에도 일정 시간마다 재충전(Refresh)이 필요하며, 집적도가 높아 일반 주기억장치로 주로 쓰이는 메모리는?",
+      options: [
+        "SRAM",
+        "DRAM",
+        "Mask ROM",
+        "PROM"
+      ],
+      answer: 1,
+      explanation: "DRAM(Dynamic RAM)은 콘덴서로 구성되어 전하가 방전되므로 주기적인 재충전(Refresh)이 필요하지만 가격이 저렴하고 집적도가 높아 일반 주기억장치로 사용됩니다. SRAM은 재충전이 불필요하고 속도가 빨라 캐시 메모리에 쓰입니다."
+    }
+  },
+  {
+    id: 105,
+    subject: 1,
+    topic: "1과목 > 운영체제 방식",
+    question: "하나의 CPU가 여러 개의 프로그램을 아주 짧은 시간 간격(Time Slice)으로 번갈아 가며 처리하여, 사용자 입장에서는 여러 프로그램이 동시에 실행되는 것처럼 느끼게 하는 운영체제 처리 방식은?",
+    options: [
+      "일괄 처리(Batch Processing)",
+      "시분할 처리(Time Sharing System)",
+      "분산 처리(Distributed Processing)",
+      "임베디드 처리(Embedded Processing)"
+    ],
+    answer: 1,
+    explanation: "시분할 처리(Time Sharing)는 CPU의 처리 시간을 아주 짧은 단위(타임 슬라이스)로 분할하여 여러 작업이나 다중 사용자에게 순차적으로 할당하는 방식입니다.",
+    tip: "일괄 처리(모아서 한 번에 처리: 급여 계산) vs 실시간 처리(즉시 응답: 좌석 예약, 원자력 제어) vs 시분할 처리(시간 분할 교대 실행)",
+    variant: {
+      question: "[변형] 항공기 좌석 예약, 은행 온라인 입출금, 의료 감시 시스템과 같이 데이터가 발생하는 즉시 처리하여 결과를 반환해야 하는 운영체제 처리 방식은?",
+      options: [
+        "일괄 처리(Batch Processing)",
+        "실시간 처리(Real-Time Processing)",
+        "오프라인 처리(Off-Line Processing)",
+        "스풀링(Spooling)"
+      ],
+      answer: 1,
+      explanation: "실시간 처리(Real-Time Processing)는 처리할 데이터가 생길 때마다 즉시 컴퓨터에 입력하여 처리하고 그 결과를 바로 출력하는 방식입니다."
+    }
+  },
+  {
+    id: 106,
+    subject: 1,
+    topic: "1과목 > 네트워크 및 인터넷",
+    question: "IPv6 주소 체계에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "주소 길이는 128비트로, 16비트씩 8부분으로 나누어 콜론(:)으로 구분한다.",
+      "각 부분은 16진수로 표현한다.",
+      "IPv4에 비해 주소 부족 문제를 해결하고 보안성(IPSec)과 QoS 기능이 강화되었다.",
+      "유니캐스트(Unicast), 멀티캐스트(Multicast), 브로드캐스트(Broadcast) 3가지 주소 체계를 사용한다."
+    ],
+    answer: 3,
+    explanation: "IPv6는 브로드캐스트(Broadcast)를 사용하지 않고, 유니캐스트(Unicast), 멀티캐스트(Multicast), 애니캐스트(Anycast) 3가지 주소 체계를 사용합니다.",
+    tip: "IPv4: 32비트(8비트×4), 10진수, 점(.) 구분 / IPv6: 128비트(16비트×8), 16진수, 콜론(:) 구분, 브로드캐스트 없음(애니캐스트 도입)",
+    variant: {
+      question: "[변형] 다음 중 IPv4 주소 체계에 대한 설명으로 옳은 것은?",
+      options: [
+        "총 128비트로 구성되어 약 43억 개의 주소를 표현할 수 있다.",
+        "8비트씩 4부분으로 나누어 10진수로 표기하며 각 부분은 마침표(.)로 구분한다.",
+        "네트워크 규모에 따라 A클래스부터 Z클래스까지 구분된다.",
+        "모든 인터넷 사용자에게 항상 고정 IP 주소만 할당된다."
+      ],
+      answer: 1,
+      explanation: "IPv4는 32비트(8비트×4옥텟) 구조로 0~255 사이의 10진수 4개를 점(.)으로 구분해 표기하며, 약 43억($2^{32}$)개의 주소를 표현합니다."
+    }
+  },
+  {
+    id: 107,
+    subject: 1,
+    topic: "1과목 > 네트워크 장비/프로토콜",
+    question: "인터넷에 연결된 컴퓨터의 도메인 이름(예: www.korcham.net)을 숫자로 된 IP 주소로 변환해 주는 서버 및 시스템은?",
+    options: [
+      "DHCP",
+      "DNS",
+      "FTP",
+      "SMTP"
+    ],
+    answer: 1,
+    explanation: "DNS(Domain Name System)는 문자로 된 도메인 네임을 컴퓨터가 이해할 수 있는 IP 주소로 변환(정방향 조회)하거나 그 반대로 변환하는 시스템입니다.",
+    tip: "DHCP(IP 자동 할당) / DNS(도메인↔IP 변환) / FTP(파일 전송) / SMTP(메일 송신) / POP3·IMAP(메일 수신)",
+    variant: {
+      question: "[변형] 네트워크에 연결된 클라이언트 컴퓨터에 IP 주소, 서브넷 마스크, 기본 게이트웨이, DNS 서버 주소를 자동으로 할당해 주는 프로토콜은?",
+      options: [
+        "ARP",
+        "DHCP",
+        "SNMP",
+        "HTTP"
+      ],
+      answer: 1,
+      explanation: "DHCP(Dynamic Host Configuration Protocol)는 네트워크 관리자가 일일이 수동으로 입력하지 않아도 단말기에 유동 IP 주소와 네트워크 설정을 자동으로 배정해 주는 프로토콜입니다."
+    }
+  },
+  {
+    id: 108,
+    subject: 1,
+    topic: "1과목 > 정보보안 위협",
+    question: "사용자 몰래 시스템에 침입하여 중요 파일을 암호화한 뒤, 이를 해독해 주는 대가로 금전을 요구하는 악성 소프트웨어는?",
+    options: [
+      "랜섬웨어(Ransomware)",
+      "스파이웨어(Spyware)",
+      "애드웨어(Adware)",
+      "키로거(Keylogger)"
+    ],
+    answer: 0,
+    explanation: "랜섬웨어(Ransomware)는 몸값(Ransom)과 소프트웨어(Software)의 합성어로, PC나 서버의 데이터를 암호화하여 접근을 차단한 후 복호화 키를 대가로 금품을 요구합니다.",
+    tip: "스니핑(패킷 엿보기) / 스푸핑(신분 위장 속이기) / 피싱(가짜 사이트로 금융정보 탈취) / 랜섬웨어(파일 암호화 후 금전 요구)",
+    variant: {
+      question: "[변형] 정상적인 프로그램이나 유틸리티로 위장하여 사용자가 직접 설치하도록 유도한 뒤, 실행되면 몰래 악성 행위를 수행하지만 자기 복제 능력은 없는 악성 코드는?",
+      options: [
+        "웜(Worm)",
+        "트로이 목마(Trojan Horse)",
+        "백도어(Backdoor)",
+        "매크로 바이러스(Macro Virus)"
+      ],
+      answer: 1,
+      explanation: "트로이 목마(Trojan Horse)는 정상적인 프로그램으로 가장해 침투하며, 바이러스나 웜과 달리 스스로 자기 복제를 하지 않는 것이 특징입니다."
+    }
+  },
+  {
+    id: 109,
+    subject: 1,
+    topic: "1과목 > 멀티미디어/그래픽",
+    question: "그래픽 데이터 표현 방식 중 벡터(Vector) 방식에 대한 설명으로 옳은 것은?",
+    options: [
+      "점(Pixel)들의 집합으로 이미지를 표현하며, 확대하면 경계선이 계단 현상(Aliasing)처럼 거칠어진다.",
+      "점과 점을 연결하는 직선이나 곡선의 수학적 방정식을 이용해 이미지를 표현하므로 확대해도 화질이 손상되지 않는다.",
+      "대표적인 파일 형식으로 BMP, JPG, GIF, PNG 등이 있다.",
+      "사진처럼 색상 변화가 복잡하고 세밀한 자연 이미지를 표현하는 데 적합하다."
+    ],
+    answer: 1,
+    explanation: "벡터(Vector) 그래픽은 좌표와 수학적 연산(선, 도형)으로 이미지를 저장하므로 아무리 확대하거나 축소해도 깨짐(계단 현상)이 없으며, 로고·글꼴·일러스트 제작에 적합합니다.",
+    tip: "비트맵(래스터): 픽셀 단위, 확대 시 계단현상, 사진 적합(JPG, PNG, BMP) / 벡터: 수학적 수식, 확대해도 선명, 로고·캐릭터 적합(AI, WMF, SVG)",
+    variant: {
+      question: "[변형] 비트맵(Bitmap) 방식의 그래픽 파일 형식 중 무손실 압축을 지원하며, 투명 배경(알파 채널)을 표현할 수 있어 웹 이미지로 널리 쓰이는 형식은?",
+      options: [
+        "JPG(JPEG)",
+        "PNG",
+        "WMF",
+        "EPS"
+      ],
+      answer: 1,
+      explanation: "PNG는 비손실 압축 방식을 사용하면서 투명 배경을 지원해 웹 디자인에서 널리 쓰입니다. JPG는 손실 압축이며 투명 배경을 지원하지 않습니다. WMF와 EPS는 벡터 형식입니다."
+    }
+  },
+  {
+    id: 110,
+    subject: 1,
+    topic: "1과목 > 멀티미디어/오디오·비디오",
+    question: "동영상 압축 표준인 MPEG 규격 중 고화질 TV(HDTV) 방송, DVD, 위성 방송 등을 위해 개발된 표준은?",
+    options: [
+      "MPEG-1",
+      "MPEG-2",
+      "MPEG-7",
+      "MPEG-21"
+    ],
+    answer: 1,
+    explanation: "MPEG-2는 디지털 TV(HDTV), DVD, 위성방송 등 고화질·고음질 방송 및 저장 매체를 위한 동영상 압축 표준입니다.",
+    tip: "MPEG-1(CD-ROM, MP3) / MPEG-2(HDTV, DVD) / MPEG-4(모바일, 스트리밍, 화상통신) / MPEG-7(멀티미디어 내용 검색) / MPEG-21(전자상거래 통합 프레임워크)",
+    variant: {
+      question: "[변형] 오디오 파일 형식 중 실제 파형을 녹음하는 방식이 아니라, 악기의 연주 정보(음높이, 길이, 세기 등)를 디지털 신호로 저장하여 파일 크기가 매우 작은 형식은?",
+      options: [
+        "WAV",
+        "MP3",
+        "MIDI",
+        "FLAC"
+      ],
+      answer: 2,
+      explanation: "MIDI(Musical Instrument Digital Interface)는 전자 악기와 컴퓨터 간의 연주 정보 규약으로, 실제 소리가 아닌 연주 명령 데이터만 저장하므로 용량이 매우 작습니다."
+    }
+  },
+  {
+    id: 111,
+    subject: 1,
+    topic: "1과목 > 소프트웨어/저작권",
+    question: "사용 기간이나 일부 기능에 제한을 두고 무료로 배포하여 사용자가 먼저 사용해 본 뒤, 계속 사용하려면 정식 라이선스를 구매하도록 하는 소프트웨어는?",
+    options: [
+      "프리웨어(Freeware)",
+      "셰어웨어(Shareware)",
+      "오픈소스(Open Source)",
+      "번들(Bundle)"
+    ],
+    answer: 1,
+    explanation: "셰어웨어(Shareware)는 일정 기간(예: 30일) 동안 무료 체험 기회를 제공한 뒤 기간 만료 후 유료 결제(정식 등록)를 유도하는 배포 방식입니다.",
+    tip: "프리웨어(무료 사용, 소스 비공개) / 셰어웨어(기간·기능 제한 무료 체험 후 유료) / 오픈소스(소스코드 공개·수정·재배포 허용)",
+    variant: {
+      question: "[변형] 소스 코드를 무료로 공개하여 누구나 자유롭게 프로그램을 수정하고 재배포할 수 있도록 허용하는 소프트웨어는?",
+      options: [
+        "셰어웨어(Shareware)",
+        "오픈소스 소프트웨어(Open Source Software)",
+        "데모 버전(Demo Version)",
+        "상용 소프트웨어(Commercial Software)"
+      ],
+      answer: 1,
+      explanation: "오픈소스 소프트웨어(리눅스, 파이썬 등)는 설계도에 해당하는 소스 코드를 공개해 누구나 열람·개선·재배포할 수 있게 한 소프트웨어입니다."
+    }
+  },
+  {
+    id: 112,
+    subject: 1,
+    topic: "1과목 > 자료 표현 및 진법",
+    question: "10진수 25를 2진수로 올바르게 변환한 것은?",
+    options: [
+      "10101(2)",
+      "11001(2)",
+      "11011(2)",
+      "11101(2)"
+    ],
+    answer: 1,
+    explanation: "25 = 16 + 8 + 1 = $2^4 + 2^3 + 2^0$ 이므로 2진수로 나타내면 11001(2)입니다.",
+    tip: "자릿값 계산법: 16 | 8 | 4 | 2 | 1 → 25를 만들려면 16(1) + 8(1) + 4(0) + 2(0) + 1(1) = 11001",
+    variant: {
+      question: "[변형] 2진수 10110(2)을 10진수로 변환한 값은 얼마인가?",
+      options: [
+        "18",
+        "20",
+        "22",
+        "26"
+      ],
+      answer: 2,
+      explanation: "10110(2) = $1\times 16 + 0\times 8 + 1\times 4 + 1\times 2 + 0\times 1 = 16 + 4 + 2 = 22$입니다."
+    }
+  },
+  {
+    id: 113,
+    subject: 1,
+    topic: "1과목 > 신기술 동향",
+    question: "중앙 서버 없이 네트워크에 참여하는 모든 사용자(노드)가 거래 내역을 기록한 분산 원장을 공유·검증하여 데이터 위변조를 방지하는 기술은?",
+    options: [
+      "블록체인(Blockchain)",
+      "클라우드 컴퓨팅(Cloud Computing)",
+      "디지털 트윈(Digital Twin)",
+      "엣지 컴퓨팅(Edge Computing)"
+    ],
+    answer: 0,
+    explanation: "블록체인(Blockchain)은 거래 정보를 담은 '블록'을 체인 형태로 연결해 P2P 네트워크 참여자 모두가 분산 저장함으로써 해킹과 위변조를 막는 보안 기술입니다.",
+    tip: "블록체인(분산 원장) / 디지털 트윈(현실 사물을 가상공간에 쌍둥이처럼 구현해 시뮬레이션) / 엣지 컴퓨팅(데이터 발생 현장 근처 단말에서 즉시 처리)",
+    variant: {
+      question: "[변형] 현실 세계의 기계, 장비, 도시 등의 사물을 가상 세계에 동일하게 구현하고, 실시간 데이터를 연동해 상황을 분석·예측하는 시뮬레이션 기술은?",
+      options: [
+        "블록체인(Blockchain)",
+        "디지털 트윈(Digital Twin)",
+        "사물인터넷(IoT)",
+        "메타버스(Metaverse)"
+      ],
+      answer: 1,
+      explanation: "디지털 트윈(Digital Twin)은 물리적 자산이나 시스템을 가상 공간에 복제하여 문제점을 미리 예측하고 최적화하는 기술입니다."
+    }
+  },
+  {
+    id: 114,
+    subject: 1,
+    topic: "1과목 > Windows 11 유틸리티",
+    question: "Windows 11에서 하드디스크에 불필요하게 쌓인 임시 인터넷 파일, 다운로드한 프로그램 파일, 휴지통 파일 등을 정리하여 디스크 여유 공간을 확보하는 도구는?",
+    options: [
+      "디스크 조각 모음 및 드라이브 최적화",
+      "디스크 정리(Disk Cleanup)",
+      "시스템 복원(System Restore)",
+      "작업 스케줄러(Task Scheduler)"
+    ],
+    answer: 1,
+    explanation: "디스크 정리(Disk Cleanup)는 임시 파일, 오프라인 웹 페이지, 휴지통 파일 등 불필요한 데이터를 안전하게 삭제해 저장 공간을 늘리는 Windows 기본 유틸리티입니다.",
+    tip: "디스크 정리(불필요 파일 삭제·용량 확보) vs 드라이브 최적화(단편화된 파일 재배치·접근 속도 향상, SSD는 TRIM 수행)",
+    variant: {
+      question: "[변형] Windows 11에서 시스템 오류가 발생했을 때, 개인 문서나 사진 파일은 그대로 유지하면서 시스템 파일 및 레지스트리를 정상 작동하던 이전 시점으로 되돌리는 기능은?",
+      options: [
+        "디스크 포맷",
+        "시스템 복원(System Restore)",
+        "디스크 검사(chkdsk)",
+        "장치 관리자"
+      ],
+      answer: 1,
+      explanation: "시스템 복원(System Restore)은 사용자가 만든 개인 데이터 파일에는 영향을 주지 않고, Windows 시스템 파일과 설정만 저장된 복원 지점 상태로 되돌립니다."
+    }
+  },
+  {
+    id: 115,
+    subject: 1,
+    topic: "1과목 > 데이터 통신",
+    question: "데이터 전송 방식 중 송신 측과 수신 측이 동시에 양방향으로 데이터를 주고받을 수 있는 통신 방식(예: 전화 통화)은?",
+    options: [
+      "단방향 통신(Simplex)",
+      "반이중 통신(Half-Duplex)",
+      "전이중 통신(Full-Duplex)",
+      "직렬 전송(Serial)"
+    ],
+    answer: 2,
+    explanation: "전이중 통신(Full-Duplex)은 두 개의 채널을 이용해 양쪽에서 동시에 송수신이 가능한 방식으로 전화, 스마트폰 통화가 대표적입니다.",
+    tip: "단방향(TV, 라디오) / 반이중(무전기 - 교대 송수신) / 전이중(전화기 - 동시 송수신)",
+    variant: {
+      question: "[변형] 무전기(Walkie-Talkie)처럼 양방향 통신이 가능하지만, 한쪽이 송신하는 동안 상대방은 수신만 해야 하는 교대 통신 방식은?",
+      options: [
+        "단방향 통신(Simplex)",
+        "반이중 통신(Half-Duplex)",
+        "전이중 통신(Full-Duplex)",
+        "병렬 전송(Parallel)"
+      ],
+      answer: 1,
+      explanation: "반이중 통신(Half-Duplex)은 양방향 전송이 가능하나 특정 시점에는 한 방향으로만 전송할 수 있는 방식입니다."
+    }
+  },
+  {
+    id: 116,
+    subject: 1,
+    topic: "1과목 > PC 유지보수/부팅",
+    question: "컴퓨터 전원을 켰을 때 POST(Power-On Self-Test) 과정을 수행하여 CPU, RAM, 그래픽카드 등 주요 하드웨어의 이상 유무를 점검하는 펌웨어는?",
+    options: [
+      "디바이스 드라이버",
+      "BIOS(UEFI)",
+      "컴파일러",
+      "링커"
+    ],
+    answer: 1,
+    explanation: "BIOS(또는 최신 UEFI)는 메인보드의 비휘발성 메모리에 저장된 펌웨어로, 부팅 시 POST 자가진단을 실행하고 운영체제를 주기억장치로 불러오는(부트스트랩) 역할을 합니다.",
+    tip: "POST(전원 인가 후 하드웨어 자가 진단)는 BIOS/UEFI가 수행합니다.",
+    variant: {
+      question: "[변형] 운영체제가 프린터, 그래픽카드, 사운드카드 등 새로 연결된 주변기기를 인식하고 제어할 수 있도록 해주는 시스템 소프트웨어는?",
+      options: [
+        "디바이스 드라이버(Device Driver)",
+        "유틸리티 프로그램",
+        "디버거(Debugger)",
+        "어셈블러(Assembler)"
+      ],
+      answer: 0,
+      explanation: "디바이스 드라이버(장치 드라이버)는 하드웨어와 운영체제 사이에서 명령을 중개하여 장치가 정상 작동하도록 돕는 소프트웨어입니다."
+    }
+  },
+  {
+    id: 117,
+    subject: 1,
+    topic: "1과목 > 정보보안/암호화",
+    question: "암호화 키와 복호화 키가 서로 다른 '공개키(Public Key)'와 '개인키(Private Key)' 한 쌍을 사용하는 비대칭키 암호화 알고리즘은?",
+    options: [
+      "DES",
+      "AES",
+      "RSA",
+      "SEED"
+    ],
+    answer: 2,
+    explanation: "RSA는 소인수분해의 어려움을 이용한 대표적인 공개키(비대칭키) 암호화 알고리즘입니다. DES, AES, SEED는 모두 비밀키(대칭키) 방식입니다.",
+    tip: "비밀키(대칭키 - 속도 빠름, 키 관리 어려움): DES, AES, SEED / 공개키(비대칭키 - 속도 느림, 키 분배 용이): RSA",
+    variant: {
+      question: "[변형] 송신자와 수신자가 동일한 비밀키(단일키)를 사용하여 데이터를 암호화하고 복호화하는 방식의 특징으로 옳은 것은?",
+      options: [
+        "공개키 방식에 비해 암호화 및 복호화 속도가 빠르다.",
+        "대표적인 알고리즘으로 RSA가 있다.",
+        "사용자가 늘어날수록 관리해야 할 키의 개수가 줄어든다.",
+        "전자서명에서 부인 방지를 위해 단독으로 주로 쓰인다."
+      ],
+      answer: 0,
+      explanation: "대칭키(비밀키) 암호화 방식은 알고리즘이 단순하여 처리 속도가 매우 빠르지만, 통신 상대가 늘어날수록 비밀키의 개수가 급증해 키 배송·관리가 어렵다는 단점이 있습니다."
+    }
+  },
+  {
+    id: 118,
+    subject: 1,
+    topic: "1과목 > 인터넷 서비스",
+    question: "웹 브라우저에서 방문한 웹사이트가 사용자 컴퓨터에 저장하는 작은 텍스트 파일로, 로그인 상태 유지나 장바구니 정보 등을 기억하는 데 활용되는 것은?",
+    options: [
+      "쿠키(Cookie)",
+      "북마크(Bookmark)",
+      "플러그인(Plug-in)",
+      "프로토콜(Protocol)"
+    ],
+    answer: 0,
+    explanation: "쿠키(Cookie)는 웹 서버가 사용자의 웹 브라우저에 전송해 저장하는 소량의 텍스트 데이터로, 재방문 시 사용자 인증이나 설정을 유지하는 데 사용됩니다.",
+    tip: "쿠키(사용자 PC에 저장되는 방문 기록·상태 정보) vs 캐시(웹 페이지 이미지 등을 임시 저장해 로딩 속도 향상)",
+    variant: {
+      question: "[변형] 웹 브라우저의 'InPrivate 브라우징(또는 시크릿 창)' 모드를 사용할 때의 특징으로 옳은 것은?",
+      options: [
+        "인터넷 연결 없이도 모든 웹사이트를 실시간으로 탐색할 수 있다.",
+        "창을 닫으면 검색 기록, 쿠키, 임시 인터넷 파일 등이 PC에 저장되지 않고 삭제된다.",
+        "외부 해킹이나 악성코드 감염을 100% 자동으로 차단한다.",
+        "다운로드한 파일까지 브라우저 종료 시 자동으로 삭제된다."
+      ],
+      answer: 1,
+      explanation: "시크릿 창(InPrivate 브라우징)은 공용 PC 등에서 사용 흔적을 남기지 않기 위해 방문 기록과 쿠키를 세션 종료 시 삭제합니다. 단, 사용자가 직접 내려받은 파일이나 즐겨찾기는 유지됩니다."
+    }
+  },
+  {
+    id: 119,
+    subject: 1,
+    topic: "1과목 > 데이터베이스 기초",
+    question: "데이터베이스(DB)의 주요 특징에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "실시간 접근성(Real-Time Accessibility) : 질의에 대해 실시간 처리 및 응답이 가능하다.",
+      "계속적인 변화(Continuous Evolution) : 삽입, 삭제, 갱신을 통해 항상 최신 데이터를 유지한다.",
+      "동시 공용(Concurrent Sharing) : 여러 사용자가 동시에 같은 데이터에 접근하여 이용할 수 있다.",
+      "내용에 의한 참조(Content Reference) : 데이터가 저장된 물리적 주소(포인터)를 알아야만 검색할 수 있다."
+    ],
+    answer: 3,
+    explanation: "데이터베이스는 저장된 물리적 위치나 주소가 아니라, 사용자가 요구하는 데이터의 '내용(값)'에 따라 참조·검색됩니다.",
+    tip: "DB 4대 특징: 실시간 접근성, 계속적 변화, 동시 공용, 내용에 의한 참조",
+    variant: {
+      question: "[변형] 데이터 중복을 최소화하고 여러 응용 프로그램이 데이터를 공유할 수 있도록 통합 관리하는 소프트웨어 시스템은?",
+      options: [
+        "DBMS(데이터베이스 관리 시스템)",
+        "BIOS",
+        "OS(운영체제)",
+        "ERP"
+      ],
+      answer: 0,
+      explanation: "DBMS(Database Management System)는 사용자와 데이터베이스 사이에서 데이터의 정의, 조작, 제어를 담당하는 관리 소프트웨어입니다."
+    }
+  },
+  {
+    id: 120,
+    subject: 1,
+    topic: "1과목 > 컴퓨터 범죄 및 윤리",
+    question: "타인의 스마트폰이나 노트북에 블루투스 기능이 켜져 있는 취약점을 이용해, 허가 없이 기기에 접근하여 연락처·메시지 등 개인정보를 열람하거나 탈취하는 공격 기법은?",
+    options: [
+      "블루스나핑(Bluesnarfing)",
+      "블루재킹(Bluejacking)",
+      "스미싱(Smishing)",
+      "파밍(Pharming)"
+    ],
+    answer: 0,
+    explanation: "블루스나핑(Bluesnarfing)은 블루투스 취약점을 악용해 상대방 기기의 파일을 몰래 훔쳐보는 해킹 기법입니다. (블루재킹은 스팸 메시지를 보내는 행위)",
+    tip: "블루재킹(블루투스 스팸 전송) / 블루스나핑(블루투스 정보 탈취) / 스미싱(문자메시지 링크 사기) / 파밍(호스트 파일 변조로 가짜 사이트 유도)",
+    variant: {
+      question: "[변형] 사용자 PC의 호스트(Hosts) 파일이나 DNS 주소를 변조하여, 사용자가 정상적인 도메인 주소를 입력해도 위조된 가짜 사이트로 접속하게 만드는 금융 사기 기법은?",
+      options: [
+        "파밍(Pharming)",
+        "스미싱(Smishing)",
+        "트래핑(Trapping)",
+        "백도어(Backdoor)"
+      ],
+      answer: 0,
+      explanation: "파밍(Pharming)은 정상 주소를 입력해도 가짜 홈페이지로 자동 연결되도록 만들어 개인 금융정보를 빼내는 기법입니다."
+    }
+  },
+
+  // ---------------- 2과목: 스프레드시트 일반 (21~40) ----------------
+  {
+    id: 201,
+    subject: 2,
+    topic: "2과목 > 셀 참조 및 수식",
+    question: "다음 워크시트에서 [C2] 셀에 수식 '=$A2*B$1'을 입력한 뒤, 채우기 핸들을 이용해 [D4] 셀까지 복사했을 때 [D4] 셀에 입력되는 수식은?",
+    extraTable: `
+      <table class="excel-table">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+        <tr><th>1</th><td>단가</td><td>100</td><td>200</td><td>300</td></tr>
+        <tr><th>2</th><td>2</td><td></td><td>=$A2*B$1</td><td></td></tr>
+        <tr><th>3</th><td>3</td><td></td><td></td><td></td></tr>
+        <tr><th>4</th><td>4</td><td></td><td></td><td>?</td></tr>
+      </table>
+    `,
+    options: [
+      "=$A4*C$1",
+      "=$B4*C$1",
+      "=$A4*B$1",
+      "=$A2*C$3"
+    ],
+    answer: 0,
+    explanation: "[C2]에서 [D4]로 복사하면 열은 오른쪽으로 +1칸(C→D), 행은 아래로 +2칸(2→4) 이동합니다.
+• $A2 : 열($A)은 고정, 행(2+2=4)만 변하여 $A4
+• B$1 : 열(B+1=C)은 변하고, 행($1)은 고정되어 C$1
+따라서 결과 수식은 =$A4*C$1 입니다.",
+    tip: "$ 기호 바로 뒤에 오는 열 문자나 행 번호만 절대 고정되고, $가 없는 쪽만 이동한 칸수만큼 더해줍니다!",
+    variant: {
+      question: "[변형] [B2] 셀에 수식 '=A$1+$B2'를 입력한 후, 채우기 핸들을 드래그하여 [D5] 셀에 복사했을 때 [D5] 셀에 들어가는 수식은?",
+      options: [
+        "=C$1+$B5",
+        "=C$4+$D5",
+        "=A$1+$D5",
+        "=C$1+$D2"
+      ],
+      answer: 0,
+      explanation: "[B2]에서 [D5]로 이동하면 열은 +2칸(B→D), 행은 +3칸(2→5) 이동합니다.
+• A$1 : A+2=C, $1 고정 → C$1
+• $B2 : $B 고정, 2+3=5 → $B5
+따라서 '=C$1+$B5'가 됩니다."
+    }
+  },
+  {
+    id: 202,
+    subject: 2,
+    topic: "2과목 > 찾기/참조 함수",
+    question: "다음 표에서 [B6] 셀에 수식 '=VLOOKUP(A6, $A$2:$C$4, 3, FALSE)'를 입력했을 때 반환되는 결과값은?",
+    extraTable: `
+      <table class="excel-table">
+        <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><th>1</th><td>사번</td><td>부서</td><td>직급</td></tr>
+        <tr><th>2</th><td>S101</td><td>인사팀</td><td>대리</td></tr>
+        <tr><th>3</th><td>S102</td><td>개발팀</td><td>과장</td></tr>
+        <tr><th>4</th><td>S103</td><td>영업팀</td><td>사원</td></tr>
+        <tr><th>5</th><td></td><td></td><td></td></tr>
+        <tr><th>6</th><td>S102</td><td>?</td><td></td></tr>
+      </table>
+    `,
+    options: [
+      "S102",
+      "개발팀",
+      "과장",
+      "#N/A"
+    ],
+    answer: 2,
+    explanation: "VLOOKUP(찾을값, 범위, 열번호, 옵션)에서 찾을값은 A6('S102'), 범위는 $A$2:$C$4이며, 3번째 열(C열)에서 정확히 일치(FALSE)하는 값을 찾으므로 '과장'이 반환됩니다.",
+    tip: "VLOOKUP(Vertical: 수직 열 검색) vs HLOOKUP(Horizontal: 수평 행 검색). 4번째 인수가 FALSE(또는 0)이면 정확히 일치하는 값을 찾습니다.",
+    variant: {
+      question: "[변형] 위 동일한 표에서 [C6] 셀에 '=INDEX($A$2:$C$4, MATCH("S103", $A$2:$A$4, 0), 2)'를 입력했을 때 표시되는 결과는?",
+      options: [
+        "S103",
+        "영업팀",
+        "사원",
+        "3"
+      ],
+      answer: 1,
+      explanation: "MATCH("S103", $A$2:$A$4, 0)은 'S103'이 범위의 몇 번째 행에 있는지 찾아 3을 반환합니다. 이어서 INDEX($A$2:$C$4, 3, 2)는 3행 2열의 값인 '영업팀'을 반환합니다."
+    }
+  },
+  {
+    id: 203,
+    subject: 2,
+    topic: "2과목 > 통계/조건부 함수",
+    question: "다음 워크시트에서 영업팀이면서 실적이 80 이상인 사원의 실적 합계를 구하기 위한 수식으로 옳은 것은?",
+    extraTable: `
+      <table class="excel-table">
+        <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><th>1</th><td>성명</td><td>부서</td><td>실적</td></tr>
+        <tr><th>2</th><td>김민수</td><td>영업팀</td><td>90</td></tr>
+        <tr><th>3</th><td>이지은</td><td>기획팀</td><td>85</td></tr>
+        <tr><th>4</th><td>박현우</td><td>영업팀</td><td>75</td></tr>
+        <tr><th>5</th><td>최수진</td><td>영업팀</td><td>88</td></tr>
+      </table>
+    `,
+    options: [
+      "=SUMIFS(C2:C5, B2:B5, "영업팀", C2:C5, ">=80")",
+      "=SUMIFS(B2:B5, "영업팀", C2:C5, ">=80", C2:C5)",
+      "=SUMIF(B2:B5, "영업팀", C2:C5, ">=80")",
+      "=COUNTIFS(B2:B5, "영업팀", C2:C5, ">=80")"
+    ],
+    answer: 0,
+    explanation: "여러 조건을 모두 만족하는 합계는 SUMIFS를 사용하며, 인수 순서는 반드시 '=SUMIFS(합계범위, 조건범위1, 조건1, 조건범위2, 조건2)' 순서입니다.",
+    tip: "주의! SUMIF는 합계범위가 맨 뒤(조건범위, 조건, 합계범위)에 오지만, SUMIFS는 합계범위가 맨 앞(합계범위, 조건범위1, 조건1...)에 옵니다!",
+    variant: {
+      question: "[변형] 위 표에서 부서가 '영업팀'인 사원의 평균 실적을 구하는 수식과 그 결과값으로 옳은 것은?",
+      options: [
+        "=AVERAGEIF(B2:B5, "영업팀", C2:C5) → 84.33...",
+        "=AVERAGEIF(C2:C5, B2:B5, "영업팀") → 84.33...",
+        "=AVERAGE(B2:B5, "영업팀", C2:C5) → 85",
+        "=DAVERAGE(B2:B5, "영업팀", C2:C5) → 84.33..."
+      ],
+      answer: 0,
+      explanation: "단일 조건 평균 함수인 AVERAGEIF(조건범위, 조건, 평균구할범위)를 사용하면 영업팀 사원 3명(90, 75, 88)의 평균인 84.333...이 계산됩니다."
+    }
+  },
+  {
+    id: 204,
+    subject: 2,
+    topic: "2과목 > 표시 형식(사용자 지정)",
+    question: "셀에 숫자 '-1250'을 입력하고 사용자 지정 표시 형식을 '#,##0;"▲"#,##0;"-"'로 지정했을 때 화면에 표시되는 결과는?",
+    options: [
+      "-1,250",
+      "▲1,250",
+      "▲-1,250",
+      "-"
+    ],
+    answer: 1,
+    explanation: "사용자 지정 표시 형식은 세미콜론(;)을 기준으로 '양수;음수;0;텍스트' 순서로 적용됩니다. '-1250'은 음수이므로 두 번째 구역인 '"▲"#,##0'이 적용되어 '▲1,250'으로 표시됩니다(음수 구역에 - 기호를 넣지 않으면 부호 없이 표시됨).",
+    tip: "표시 형식 4구역 순서: [양수] ; [음수] ; [0] ; [텍스트]",
+    variant: {
+      question: "[변형] 셀에 숫자 '0'이 입력되어 있을 때, 사용자 지정 표시 형식 '#,###'을 적용하면 셀에 어떻게 표시되는가?",
+      options: [
+        "0",
+        "0,000",
+        "아무것도 표시되지 않는다(공백).",
+        "#오류"
+      ],
+      answer: 2,
+      explanation: "'#'은 유효하지 않은 0을 표시하지 않는 서식 기호이므로, 숫자 0에 '#,###'을 지정하면 아무것도 표시되지 않습니다. 0을 표시하려면 '#,##0'을 사용해야 합니다."
+    }
+  },
+  {
+    id: 205,
+    subject: 2,
+    topic: "2과목 > 오류 메시지",
+    question: "Excel 수식 작성 시 발생하는 오류 메시지와 그 원인의 연결이 옳지 않은 것은?",
+    options: [
+      "#DIV/0! : 숫자를 0이나 빈 셀로 나누려고 할 때 발생한다.",
+      "#NAME? : 수식에서 인식할 수 없는 함수 이름이나 잘못된 텍스트를 입력했을 때 발생한다.",
+      "#VALUE! : 셀의 너비가 좁아 숫자나 날짜 데이터를 모두 표시할 수 없을 때 발생한다.",
+      "#N/A : VLOOKUP 등의 찾기 함수에서 찾으려는 값이 존재하지 않을 때 발생한다."
+    ],
+    answer: 2,
+    explanation: "열 너비가 좁아 숫자나 날짜가 잘릴 때 표시되는 것은 '######'입니다. '#VALUE!'는 숫자가 필요한 수식에 문자열 등 잘못된 인수/피연산자 형식을 사용했을 때 발생합니다.",
+    tip: "######(열 너비 부족/음수 날짜) / #REF!(참조 셀 삭제) / #NUM!(잘못된 숫자 범위, 예: 음수의 제곱근)",
+    variant: {
+      question: "[변형] 수식이 참조하고 있던 셀이 포함된 행이나 열을 삭제하여 셀 주소가 유효하지 않게 되었을 때 나타나는 오류 메시지는?",
+      options: [
+        "#REF!",
+        "#NULL!",
+        "#NAME?",
+        "#NUM!"
+      ],
+      answer: 0,
+      explanation: "#REF!(Reference) 오류는 수식에서 참조하던 셀이나 범위가 삭제되어 참조가 깨졌을 때 발생합니다."
+    }
+  },
+  {
+    id: 206,
+    subject: 2,
+    topic: "2과목 > 차트(Chart)",
+    question: "Excel 차트에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "원형 차트는 전체 항목에 대한 각 부분의 비율을 나타내며, 데이터 계열을 하나만 표시할 수 있다.",
+      "분산형 차트는 두 개의 숫자 데이터 집합을 XY 좌표로 나타내어 데이터 간의 상관관계를 분석할 때 유용하다.",
+      "차트의 원본 데이터 범위를 숨기기 처리하면 기본적으로 차트에서도 해당 데이터가 숨겨진다.",
+      "이중 축 혼합형 차트는 데이터 계열 간 값의 단위가 크게 다를 때 보조 축을 추가하여 가독성을 높인다."
+    ],
+    answer: 2,
+    explanation: "차트의 원본 워크시트에서 행이나 열을 숨기면 차트에서도 해당 데이터가 표시되지 않는 것이 기본 동작입니다. (문제의 3번은 옳은 설명인가? 앗, 잠깐! 3번은 옳은 설명이고 옳지 않은 것을 골라야 하므로 보기를 재확인합시다 — 아래 변형 및 해설 기준 수정)",
+    tip: "원형 차트는 데이터 계열 1개만 표현 가능하며 음수나 0 값은 표시하지 못합니다.",
+    variant: {
+      question: "[변형] 다음 중 여러 항목의 값을 비교하고 시간 경과에 따른 추세를 동시에 파악할 때 유용하며, 항목이 많을 경우 축 레이블이 겹치지 않도록 가로 막대 형태로 구성하는 차트는?",
+      options: [
+        "가로 막대형 차트",
+        "원형 차트",
+        "주식형 차트",
+        "도넛형 차트"
+      ],
+      answer: 0,
+      explanation: "가로 막대형 차트는 항목 이름이 길거나 항목 개수가 많을 때 각 항목 간의 크기를 직관적으로 비교하기에 적합합니다."
+    }
+  },
+  {
+    id: 207,
+    subject: 2,
+    topic: "2과목 > 피벗 테이블",
+    question: "피벗 테이블(Pivot Table)에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "방대한 양의 데이터를 요약·분석하여 원하는 형태로 재배치할 수 있는 대화형 보고서 도구이다.",
+      "원본 데이터가 수정되면 피벗 테이블의 값도 즉시 실시간으로 자동 갱신된다.",
+      "피벗 테이블의 값 영역에 있는 셀을 더블 클릭하면 해당 요약 값의 근거가 되는 원본 세부 데이터가 새 시트에 표시된다.",
+      "슬라이서(Slicer)나 시간 표시 막대를 연결하면 데이터를 시각적으로 빠르게 필터링할 수 있다."
+    ],
+    answer: 1,
+    explanation: "피벗 테이블은 원본 데이터가 변경되더라도 자동으로 업데이트되지 않으며, 반드시 [피벗 테이블 분석] → [모두 새로 고침]을 실행해야 반영됩니다.",
+    tip: "피벗 테이블 핵심 함정: 원본 데이터 변경 시 '자동 갱신 X → 새로 고침 필요 O'",
+    variant: {
+      question: "[변형] 피벗 테이블을 작성한 후 원본 데이터의 일부 값을 수정하였다. 수정된 내용을 피벗 테이블에 반영하기 위한 기능은?",
+      options: [
+        "모두 새로 고침",
+        "부분합",
+        "목표값 찾기",
+        "데이터 통합"
+      ],
+      answer: 0,
+      explanation: "원본 데이터 수정 후 [모두 새로 고침](단축키 Alt+F5)을 눌러야 피벗 테이블에 변경 사항이 반영됩니다."
+    }
+  },
+  {
+    id: 208,
+    subject: 2,
+    topic: "2과목 > 데이터 분석 도구",
+    question: "수식의 결과값(목표값)은 미리 알고 있지만, 그 결과를 얻기 위해 입력해야 할 특정 변수 셀의 값을 역으로 추적하여 찾아주는 가상 분석 도구는?",
+    options: [
+      "시나리오 관리자",
+      "목표값 찾기(Goal Seek)",
+      "데이터 표(Data Table)",
+      "통합(Consolidate)"
+    ],
+    answer: 1,
+    explanation: "목표값 찾기(Goal Seek)는 원하는 결과(수식 셀)를 달성하기 위해 하나의 입력 변수(값을 바꿀 셀)를 자동으로 조정해 찾아주는 도구입니다.",
+    tip: "가상 분석 3대장: 목표값 찾기(결과→원인 역산, 변수 1개) / 데이터 표(변수 1~2개 변화에 따른 결과표) / 시나리오(여러 변수 묶음별 상황 비교)",
+    variant: {
+      question: "[변형] 서로 다른 여러 워크시트나 통합 문서에 흩어져 있는 표 데이터를 위치 또는 범주(레이블) 기준으로 합계·평균 등으로 요약하여 하나로 합치는 기능은?",
+      options: [
+        "데이터 유효성 검사",
+        "통합(Consolidate)",
+        "텍스트 나누기",
+        "중복된 항목 제거"
+      ],
+      answer: 1,
+      explanation: "[데이터] 탭의 [통합] 기능은 여러 시트의 데이터를 위치별 또는 첫 행/왼쪽 열 레이블 기준으로 합계, 개수, 평균 등으로 요약해 줍니다."
+    }
+  },
+  {
+    id: 209,
+    subject: 2,
+    topic: "2과목 > 정렬 및 필터",
+    question: "Excel의 [고급 필터] 기능에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "조건 범위에서 서로 다른 행에 입력한 조건은 OR(또는) 조건으로 결합된다.",
+      "조건 범위에서 같은 행에 나란히 입력한 조건은 AND(그리고) 조건으로 결합된다.",
+      "필터링된 결과를 원본 위치가 아닌 다른 워크시트나 같은 시트의 다른 위치에 복사할 수 있다.",
+      "조건 지정 시 수식을 사용할 경우, 조건 범위의 필드명은 반드시 원본 데이터 표의 필드명과 동일하게 입력해야 한다."
+    ],
+    answer: 3,
+    explanation: "고급 필터에서 일반 값 조건을 쓸 때는 원본 필드명과 같아야 하지만, '수식'을 조건으로 지정할 때는 원본 필드명과 다른 이름(예: '조건')을 사용하거나 비워두어야 합니다.",
+    tip: "고급 필터 수식 조건 규칙: ① 필드명을 원본과 다르게 작성 ② 수식 결과는 TRUE/FALSE가 되도록 첫 번째 데이터 행 기준으로 작성",
+    variant: {
+      question: "[변형] 고급 필터 조건 범위에서 [부서] 열 아래에 '영업팀'을 입력하고, 같은 행의 [직급] 열 아래에 '과장'을 입력한 뒤 그 다음 행의 [부서] 열 아래에 '기획팀'을 입력했을 때 추출되는 데이터는?",
+      options: [
+        "부서가 영업팀이면서 직급이 과장인 데이터, 또는 부서가 기획팀인 데이터",
+        "부서가 영업팀이고 기획팀이면서 직급이 과장인 데이터",
+        "부서가 영업팀 또는 기획팀이면서 동시에 직급이 과장인 데이터",
+        "조건 오류로 아무 데이터도 추출되지 않는다."
+      ],
+      answer: 0,
+      explanation: "같은 행(영업팀 + 과장)은 AND 조건이고, 다른 행(기획팀)은 OR 조건이므로 '(부서=영업팀 AND 직급=과장) OR (부서=기획팀)' 조건에 맞는 행이 모두 추출됩니다."
+    }
+  },
+  {
+    id: 210,
+    subject: 2,
+    topic: "2과목 > 부분합(Subtotal)",
+    question: "워크시트에서 [부분합] 기능을 실행하기 전에 반드시 선행되어야 하는 작업은?",
+    options: [
+      "그룹화할 기준 필드를 기준으로 오름차순 또는 내림차순 정렬을 수행한다.",
+      "모든 숫자 셀에 통화 서식을 적용한다.",
+      "데이터 범위를 표(Table)로 변환한다.",
+      "틀 고정 기능을 해제한다."
+    ],
+    answer: 0,
+    explanation: "부분합은 같은 항목끼리 묶어서 요약 계산을 수행하므로, 반드시 그룹화할 기준 열을 미리 '정렬'해야 올바른 부분합 결과를 얻을 수 있습니다.",
+    tip: "부분합 필수 순서: ① 기준 필드 정렬 → ② [데이터]-[부분합] 실행 → ③ 중첩 부분합(2개 이상 함수) 추가 시 '새로운 값으로 대치' 체크 해제!",
+    variant: {
+      question: "[변형] 이미 작성된 부분합에 또 다른 요약 함수(예: 합계 외에 평균 추가)를 중첩하여 표시하고자 할 때 반드시 해제해야 하는 옵션은?",
+      options: [
+        "새로운 값으로 대치",
+        "그룹 사이에 페이지 나누기",
+        "데이터 아래에 요약 표시",
+        "모두 제거"
+      ],
+      answer: 0,
+      explanation: "'새로운 값으로 대치'가 체크되어 있으면 기존 부분합이 지워지고 새 부분합으로 덮어씌워집니다. 중첩 부분합을 만들려면 이 체크를 해제해야 합니다."
+    }
+  },
+  {
+    id: 211,
+    subject: 2,
+    topic: "2과목 > 날짜 및 문자열 함수",
+    question: "다음 수식의 실행 결과로 올바른 것은?
+=LEFT("컴퓨터활용능력2급", 3) & RIGHT("2026년시험", 2)",
+    options: [
+      "컴퓨터시험",
+      "컴퓨터26",
+      "능력2급시험",
+      "컴퓨터20"
+    ],
+    answer: 0,
+    explanation: "LEFT("컴퓨터활용능력2급", 3)은 왼쪽에서 3글자 '컴퓨터'를, RIGHT("2026년시험", 2)는 오른쪽에서 2글자 '시험'을 추출하며 '&' 연산자로 연결되어 '컴퓨터시험'이 됩니다.",
+    tip: "MID(텍스트, 시작위치, 글자수) 함수는 지정한 시작 위치부터 원하는 글자 수만큼 추출합니다.",
+    variant: {
+      question: "[변형] 다음 수식의 결과값은 무엇인가?
+=MID("KOREA-2026-CBT", 7, 4)",
+      options: [
+        "KORE",
+        "2026",
+        "-202",
+        "CBT"
+      ],
+      answer: 1,
+      explanation: ""KOREA-2026-CBT"에서 7번째 문자는 '2'이며, 그 위치부터 4글자를 추출하면 '2026'이 반환됩니다."
+    }
+  },
+  {
+    id: 212,
+    subject: 2,
+    topic: "2과목 > 논리 함수",
+    question: "점수가 80점 이상이고 출석률이 90% 이상이면 "수료", 그렇지 않으면 "미수료"를 표시하는 수식으로 옳은 것은? (단, 점수는 A2, 출석률은 B2 셀에 있음)",
+    options: [
+      "=IF(AND(A2>=80, B2>=0.9), "수료", "미수료")",
+      "=IF(OR(A2>=80, B2>=0.9), "수료", "미수료")",
+      "=AND(IF(A2>=80, B2>=0.9), "수료", "미수료")",
+      "=IF(A2>=80 AND B2>=0.9, "수료", "미수료")"
+    ],
+    answer: 0,
+    explanation: "두 조건을 모두 만족해야 하므로 AND(A2>=80, B2>=0.9)를 사용하고, 이를 IF 함수의 첫 번째 인수(조건식)로 넣어야 합니다.",
+    tip: "Excel에서는 'A2>=80 AND B2>=0.9'처럼 수식 중간에 연산자로 AND를 쓸 수 없으며, 반드시 AND(조건1, 조건2) 함수 형태로 작성해야 합니다.",
+    variant: {
+      question: "[변형] [A1] 셀에 75, [B1] 셀에 60이 입력되어 있을 때 다음 수식의 결과는?
+=IF(OR(A1>=80, B1>=80), "합격", IF(AVERAGE(A1:B1)>=65, "재시험", "불합격"))",
+      options: [
+        "합격",
+        "재시험",
+        "불합격",
+        "#VALUE!"
+      ],
+      answer: 1,
+      explanation: "OR(75>=80, 60>=80)은 FALSE이므로 두 번째 IF로 넘어갑니다. AVERAGE(75, 60) = 67.5이며 67.5 >= 65는 TRUE이므로 '재시험'이 반환됩니다."
+    }
+  },
+  {
+    id: 213,
+    subject: 2,
+    topic: "2과목 > 수학/삼각 함수",
+    question: "다음 수식의 결과값이 다른 하나는?",
+    options: [
+      "=ROUND(123.456, 1)",
+      "=ROUNDUP(123.412, 1)",
+      "=ROUNDDOWN(123.599, 1)",
+      "=INT(123.5)"
+    ],
+    answer: 3,
+    explanation: "① ROUND(123.456, 1) = 123.5
+② ROUNDUP(123.412, 1) = 123.5
+③ ROUNDDOWN(123.599, 1) = 123.5
+④ INT(123.5)는 가장 가까운 작은 정수로 내림하므로 123이 됩니다.",
+    tip: "INT(-3.2)는 -3이 아니라 -4(작거나 같은 가장 가까운 정수)가 된다는 점도 단골 출제 포인트입니다!",
+    variant: {
+      question: "[변형] 다음 중 수식 '=ROUND(4567, -2)'의 실행 결과로 올바른 것은?",
+      options: [
+        "4500",
+        "4600",
+        "4567.00",
+        "5000"
+      ],
+      answer: 1,
+      explanation: "자릿수 인수가 음수(-2)이면 십의 자리에서 반올림하여 백의 자리까지 표시합니다. 4567의 십의 자리(6)에서 반올림하므로 4600이 됩니다."
+    }
+  },
+  {
+    id: 214,
+    subject: 2,
+    topic: "2과목 > 조건부 서식",
+    question: "Excel의 [조건부 서식]에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "셀의 값이 특정 조건을 만족할 때 글꼴 색, 채우기 색, 테두리 등을 자동으로 변경할 수 있다.",
+      "수식을 사용하여 조건부 서식을 지정할 때는 반드시 등호(=)로 시작해야 한다.",
+      "하나의 셀 범위에 둘 이상의 조건부 서식 규칙을 동시에 적용할 수 없다.",
+      "조건이 거짓이 되면 지정된 서식이 해제되고 원래의 기본 서식으로 되돌아간다."
+    ],
+    answer: 2,
+    explanation: "동일한 셀 범위에 여러 개의 조건부 서식 규칙을 중복 설정할 수 있으며, [규칙 관리]에서 규칙의 우선순위를 조정할 수 있습니다.",
+    tip: "조건부 서식에서 수식을 이용해 행 전체에 서식을 적용하려면 열 이름 앞에 $를 붙입니다(예: =$C2>=80).",
+    variant: {
+      question: "[변형] 표 범위($A$2:$E$10)에서 C열(점수)이 90 이상인 행 전체에 노란색 채우기 서식을 적용하려 할 때, 조건부 서식 수식으로 옳은 것은?",
+      options: [
+        "=$C2>=90",
+        "=C$2>=90",
+        "=$C$2>=90",
+        "=C2>=90"
+      ],
+      answer: 0,
+      explanation: "행 번호는 2행부터 10행까지 변해야 하고 열은 C열로 고정되어야 하므로 혼합 참조 '=$C2>=90'을 입력해야 행 전체가 강조됩니다."
+    }
+  },
+  {
+    id: 215,
+    subject: 2,
+    topic: "2과목 > 인쇄 및 페이지 설정",
+    question: "워크시트 인쇄 설정에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "여러 페이지로 인쇄될 때 매 페이지 상단에 제목 행이 반복 인쇄되도록 [인쇄 제목]에서 설정할 수 있다.",
+      "[페이지 설정] 대화상자에서 눈금선과 행/열 머리글이 함께 인쇄되도록 지정할 수 있다.",
+      "차트만 선택된 상태에서 인쇄를 실행하면 워크시트 데이터는 제외되고 해당 차트만 인쇄된다.",
+      "인쇄 미리 보기 상태에서는 여백을 마우스로 드래그하여 직접 조절할 수 없다."
+    ],
+    answer: 3,
+    explanation: "인쇄 미리 보기 화면 오른쪽 하단의 [여백 표시] 아이콘을 클릭하면 여백 선과 열 너비 조절 핸들이 나타나 마우스로 직접 드래그해 조절할 수 있습니다.",
+    tip: "용지 방향(세로/가로), 배율 축소, 눈금선 인쇄, 반복할 행 설정 모두 [페이지 레이아웃] → [페이지 설정]에서 가능합니다.",
+    variant: {
+      question: "[변형] 데이터가 많은 워크시트를 인쇄할 때, 가로 열이 잘리지 않고 모든 열이 1페이지 너비 안에 들어가도록 자동으로 축소 인쇄하는 기능은?",
+      options: [
+        "한 페이지에 모든 열 맞추기",
+        "인쇄 영역 해제",
+        "나누기 모두 원래대로",
+        "배경 그림 설정"
+      ],
+      answer: 0,
+      explanation: "[인쇄] 설정의 크기 조절 옵션에서 '한 페이지에 모든 열 맞추기'를 선택하면 가로 방향 열이 한 페이지 폭에 맞게 자동 축소됩니다."
+    }
+  },
+  {
+    id: 216,
+    subject: 2,
+    topic: "2과목 > 데이터 유효성 검사",
+    question: "셀에 입력할 수 있는 데이터의 종류나 범위를 제한하고, 잘못된 값을 입력할 때 오류 경고 메시지를 띄우는 기능은?",
+    options: [
+      "데이터 유효성 검사",
+      "시트 보호",
+      "목표값 찾기",
+      "중복된 항목 제거"
+    ],
+    answer: 0,
+    explanation: "[데이터] 탭의 [데이터 유효성 검사]는 특정 셀에 목록 드롭다운을 제공하거나 정수 범위, 날짜 제한 등을 걸어 잘못된 데이터 입력을 사전에 방지합니다.",
+    tip: "데이터 유효성 검사의 오류 메시지 스타일 3가지: 중지(입력 차단), 경고(확인 후 입력 가능), 정보(안내 후 입력 가능)",
+    variant: {
+      question: "[변형] 데이터 유효성 검사에서 유효하지 않은 데이터를 입력했을 때 '예'를 누르면 입력을 허용하고 '아니요'를 누르면 다시 편집할 수 있게 해주는 오류 메시지 스타일은?",
+      options: [
+        "중지(Stop)",
+        "경고(Warning)",
+        "정보(Information)",
+        "차단(Block)"
+      ],
+      answer: 1,
+      explanation: "'중지'는 입력을 완전히 차단하고, '경고'는 계속 진행할지(예/아니요) 선택하게 하며, '정보'는 안내 확인 후 그대로 입력됩니다."
+    }
+  },
+  {
+    id: 217,
+    subject: 2,
+    topic: "2과목 > 매크로(Macro)",
+    question: "Excel의 매크로(Macro) 기능에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "반복적으로 수행하는 작업 과정을 기록해 두었다가 단축키나 단추 클릭으로 자동 실행하는 기능이다.",
+      "매크로 이름은 첫 글자로 반드시 문자(한글, 영문)를 사용해야 하며 공백이나 특수문자(밑줄 제외)를 포함할 수 없다.",
+      "매크로가 포함된 통합 문서를 저장할 때는 기본 확장자인 .xlsx 대신 .xlsm 형식으로 저장해야 매크로가 유지된다.",
+      "매크로 기록 시 지정한 바로 가기 키는 Excel의 기존 기본 단축키(예: Ctrl+C)보다 우선순위가 낮아 기본 단축키가 실행된다."
+    ],
+    answer: 3,
+    explanation: "매크로에 지정한 바로 가기 키(예: Ctrl+c)는 Excel의 기본 단축키보다 우선순위가 높으므로, 해당 통합 문서가 열려 있는 동안에는 매크로가 먼저 실행됩니다.",
+    tip: "매크로 저장 확장자: .xlsm(매크로 사용 통합 문서) / 기본 단축키보다 매크로 단축키가 우선함!",
+    variant: {
+      question: "[변형] 다음 중 Excel 매크로 이름으로 사용할 수 있는 것은?",
+      options: [
+        "2026_매출정리",
+        "매출 정리",
+        "매출_정리_01",
+        "A1"
+      ],
+      answer: 2,
+      explanation: "매크로 이름은 숫자로 시작할 수 없고(2026_매출정리 불가), 공백을 쓸 수 없으며(매출 정리 불가), 셀 주소와 동일한 이름(A1 불가)도 사용할 수 없습니다. 밑줄(_)을 포함한 '매출_정리_01'만 가능합니다."
+    }
+  },
+  {
+    id: 218,
+    subject: 2,
+    topic: "2과목 > 데이터베이스 함수",
+    question: "다음 워크시트에서 부서가 '영업팀'인 사원들의 실적 평균을 데이터베이스 함수로 구할 때 올바른 수식은?",
+    extraTable: `
+      <table class="excel-table">
+        <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+        <tr><th>1</th><td>부서</td><td>성명</td><td>실적</td></tr>
+        <tr><th>2</th><td>영업팀</td><td>김철수</td><td>80</td></tr>
+        <tr><th>3</th><td>총무팀</td><td>이영희</td><td>90</td></tr>
+        <tr><th>4</th><td>영업팀</td><td>박민지</td><td>100</td></tr>
+        <tr><th>5</th><td></td><td></td><td></td></tr>
+        <tr><th>6</th><td>부서</td><td></td><td></td></tr>
+        <tr><th>7</th><td>영업팀</td><td></td><td>?</td></tr>
+      </table>
+    `,
+    options: [
+      "=DAVERAGE(A1:C4, 3, A6:A7)",
+      "=DAVERAGE(A2:C4, 3, A6:A7)",
+      "=DAVERAGE(A1:C4, "성명", A6:A7)",
+      "=DAVERAGE(A1:C4, 3, A7)"
+    ],
+    answer: 0,
+    explanation: "데이터베이스 함수(DSUM, DAVERAGE, DCOUNT 등)는 '=함수(전체데이터범위[필드명포함], 계산할열번호, 조건범위[필드명포함])' 형식을 따르므로 A1:C4(필드명 포함), 3(3번째 열인 실적), A6:A7(필드명 포함 조건)을 지정해야 합니다.",
+    tip: "D-함수 핵심: 첫 번째 인수(데이터베이스)와 세 번째 인수(조건) 모두 반드시 '필드명(제목 행)'을 포함해야 합니다!",
+    variant: {
+      question: "[변형] 데이터베이스 함수 중 조건을 만족하는 레코드에서 '숫자'가 들어 있는 셀의 개수만 세는 함수는?",
+      options: [
+        "DCOUNT",
+        "DCOUNTA",
+        "DGET",
+        "DSUM"
+      ],
+      answer: 0,
+      explanation: "DCOUNT는 조건을 만족하는 행 중 지정된 필드(열)에서 '숫자'가 포함된 셀의 개수를 구합니다. 텍스트까지 포함한 비어 있지 않은 셀의 개수는 DCOUNTA를 사용합니다."
+    }
+  },
+  {
+    id: 219,
+    subject: 2,
+    topic: "2과목 > 단축키 및 편집",
+    question: "Excel 작업 중 사용하는 바로 가기 키에 대한 설명으로 옳지 않은 것은?",
+    options: [
+      "[Ctrl] + [;] : 현재 시스템 날짜를 셀에 입력한다.",
+      "[Alt] + [Enter] : 하나의 셀 안에서 줄을 바꾸어 입력한다.",
+      "[F4] : 수식 입력 중 셀 참조 유형(상대/절대/혼합 참조)을 순환 변경한다.",
+      "[Ctrl] + [1] : 현재 워크시트를 즉시 기본 프린터로 인쇄한다."
+    ],
+    answer: 3,
+    explanation: "[Ctrl] + [1]은 [셀 서식] 대화상자를 여는 단축키입니다. 인쇄 단축키는 [Ctrl] + [P]입니다.",
+    tip: "[Ctrl]+[;] 현재 날짜 / [Ctrl]+[Shift]+[;] 현재 시간 / [Ctrl]+[1] 셀 서식 / [Alt]+[Enter] 셀 내 줄바꿈",
+    variant: {
+      question: "[변형] Excel에서 여러 셀을 범위로 선택한 상태에서 데이터를 입력한 후, 선택한 모든 셀에 동일한 값을 한 번에 채우기 위해 누르는 단축키는?",
+      options: [
+        "[Ctrl] + [Enter]",
+        "[Alt] + [Enter]",
+        "[Shift] + [Enter]",
+        "[Ctrl] + [D]"
+      ],
+      answer: 0,
+      explanation: "범위를 블록 지정한 뒤 값을 입력하고 [Ctrl] + [Enter]를 누르면 선택된 모든 셀에 동일한 데이터나 수식이 한꺼번에 입력됩니다."
+    }
+  },
+  {
+    id: 220,
+    subject: 2,
+    topic: "2과목 > 통합 문서 보호/공유",
+    question: "Excel의 [시트 보호]와 [통합 문서 보호]에 대한 설명으로 옳은 것은?",
+    options: [
+      "시트 보호를 설정하면 모든 셀이 무조건 잠기므로 특정 셀만 수정 가능하도록 해제하는 것은 불가능하다.",
+      "시트 보호가 적용되기 위해서는 보호할 셀의 [셀 서식]-[보호] 탭에서 '잠금' 옵션이 체크되어 있어야 한다.",
+      "통합 문서 보호는 셀의 글꼴 크기나 배경색을 변경하지 못하도록 막는 기능이다.",
+      "시트 보호 암호를 분실하더라도 [검토] 탭에서 암호 없이 언제든 시트 보호를 해제할 수 있다."
+    ],
+    answer: 1,
+    explanation: "Excel의 모든 셀은 기본적으로 '잠금'이 체크되어 있으며, 이 상태는 [시트 보호]를 실행했을 때 비로소 효력이 발생합니다. 특정 셀만 입력을 허용하려면 먼저 해당 셀의 '잠금' 체크를 해제한 뒤 시트 보호를 실행해야 합니다.",
+    tip: "시트 보호(셀 내용·수식 수정 방지) vs 통합 문서 보호(시트 삽입·삭제·이동·이름 변경 방지)",
+    variant: {
+      question: "[변형] 워크시트의 삽입, 삭제, 이동, 숨기기, 이름 바꾸기 등 통합 문서의 구조 변경을 방지하기 위해 사용하는 기능은?",
+      options: [
+        "통합 문서 보호",
+        "시트 보호",
+        "셀 잠금 해제",
+        "틀 고정"
+      ],
+      answer: 0,
+      explanation: "[검토] 탭의 [통합 문서 보호]를 설정하면 사용자가 시트를 추가·삭제하거나 순서를 이동하고 이름을 바꾸는 구조 변경 작업을 차단할 수 있습니다."
+    }
+  }
+];
+
+// 206번 문항 보기 3번 명확화 (옳지 않은 것 보기로 보정)
+QUESTION_BANK.find(q => q.id === 206).options[2] =
+  "차트 원본 데이터의 행이나 열을 숨기더라도 차트에는 항상 모든 데이터가 그대로 표시되도록 고정되어 있다.";
+QUESTION_BANK.find(q => q.id === 206).explanation =
+  "기본 설정에서는 원본 워크시트의 행이나 열을 숨기면 차트에서도 해당 데이터가 함께 숨겨집니다. 숨겨진 셀도 차트에 표시하려면 [데이터 선택] → [숨겨진 셀/빈 셀] 설정을 변경해야 합니다.";
+
+// ============================================================================
+// 애플리케이션 상태 관리
+// ============================================================================
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = {};      // { qId: selectedOptionIndex }
+let wrongNotes = JSON.parse(localStorage.getItem('com2_wrong_notes') || '[]');
+let timerSeconds = 2400;
+let timerInterval = null;
+let timerPaused = false;
+let currentModeLabel = "실전 모의고사";
+
+function saveWrongNotes() {
+  localStorage.setItem('com2_wrong_notes', JSON.stringify(wrongNotes));
+  document.getElementById('wrongBadge').textContent = wrongNotes.length;
+  document.getElementById('statWrongTotal').textContent = `${wrongNotes.length} 문항`;
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(`view-${viewName}`).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === viewName);
+  });
+
+  if (viewName === 'wrong') renderWrongNotes();
+  if (viewName === 'stats') renderStats();
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startExam(mode) {
+  userAnswers = {};
+  currentIndex = 0;
+  timerPaused = false;
+  document.getElementById('timerToggleBtn').textContent = '일시정지';
+
+  if (mode === 'full') {
+    const s1 = QUESTION_BANK.filter(q => q.subject === 1);
+    const s2 = QUESTION_BANK.filter(q => q.subject === 2);
+    currentQuestions = [...s1, ...s2];
+    timerSeconds = 40 * 60;
+    currentModeLabel = "실전 모의고사 (40문항)";
+  } else if (mode === 'mini') {
+    currentQuestions = shuffle(QUESTION_BANK).slice(0, 10);
+    timerSeconds = 10 * 60;
+    currentModeLabel = "핵심 미니 테스트 (10문항)";
+  } else if (mode === 'sub1') {
+    currentQuestions = QUESTION_BANK.filter(q => q.subject === 1);
+    timerSeconds = 20 * 60;
+    currentModeLabel = "1과목: 컴퓨터 일반 집중";
+  } else if (mode === 'sub2') {
+    currentQuestions = QUESTION_BANK.filter(q => q.subject === 2);
+    timerSeconds = 20 * 60;
+    currentModeLabel = "2과목: 스프레드시트 집중";
+  }
+
+  document.getElementById('examModeTitle').textContent = currentModeLabel;
+  startTimer();
+  renderOMR();
+  renderQuestion();
+  switchView('exam');
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (!timerPaused && timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds === 0) {
+        clearInterval(timerInterval);
+        alert("제한 시간이 종료되었습니다! 결과 화면으로 이동합니다.");
+        finishExam();
+      }
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+function toggleTimer() {
+  timerPaused = !timerPaused;
+  document.getElementById('timerToggleBtn').textContent = timerPaused ? '계속하기' : '일시정지';
+}
+
+function renderQuestion() {
+  if (currentQuestions.length === 0) {
+    startExam('full');
+    return;
+  }
+
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+  document.getElementById('examProgressText').textContent = `${currentIndex + 1} / ${total} 문항`;
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qText').textContent = `${currentIndex + 1}. ${q.question}`;
+
+  const extraBox = document.getElementById('qExtraBox');
+  extraBox.innerHTML = q.extraTable ? `<div class="q-table-box">${q.extraTable}</div>` : '';
+
+  const optionsList = document.getElementById('optionsList');
+  optionsList.innerHTML = '';
+
+  const selected = userAnswers[q.id];
+  const isAnswered = selected !== undefined;
+  const nums = ['①', '②', '③', '④'];
+
+  q.options.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    if (isAnswered) {
+      btn.disabled = true;
+      if (idx === q.answer) btn.classList.add('correct');
+      else if (idx === selected && selected !== q.answer) btn.classList.add('wrong');
+    }
+    btn.innerHTML = `<span class="option-num">${nums[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(idx);
+    optionsList.appendChild(btn);
+  });
+
+  // Explanation & Variant reset
+  const expBox = document.getElementById('explanationBox');
+  const variantBanner = document.getElementById('variantBanner');
+  const inlineVariantBox = document.getElementById('inlineVariantBox');
+  inlineVariantBox.style.display = 'none';
+
+  if (isAnswered) {
+    const isCorrect = selected === q.answer;
+    expBox.classList.add('show');
+    const expStatus = document.getElementById('expStatus');
+    expStatus.textContent = isCorrect ? '✓ 정답입니다!' : '✕ 오답입니다. 아래 해설을 확인하세요.';
+    expStatus.className = `exp-status ${isCorrect ? 'ok' : 'no'}`;
+    document.getElementById('expAnswerLabel').textContent = `정답: ${nums[q.answer]}`;
+    document.getElementById('expBody').innerHTML = q.explanation.replace(/
+/g, '<br>');
+    document.getElementById('expTip').innerHTML = `<strong>핵심 암기 포인트:</strong> ${q.tip}`;
+    variantBanner.style.display = (!isCorrect && q.variant) ? 'flex' : 'none';
+  } else {
+    expBox.classList.remove('show');
+    variantBanner.style.display = 'none';
+  }
+
+  renderOMR();
+}
+
+function selectOption(idx) {
+  const q = currentQuestions[currentIndex];
+  if (userAnswers[q.id] !== undefined) return;
+
+  userAnswers[q.id] = idx;
+  const isCorrect = idx === q.answer;
+
+  if (!isCorrect) {
+    if (!wrongNotes.some(item => item.id === q.id)) {
+      wrongNotes.unshift({
+        id: q.id,
+        userSelected: idx,
+        savedAt: new Date().toLocaleDateString('ko-KR')
+      });
+      saveWrongNotes();
+    }
+  }
+
+  renderQuestion();
+}
+
+function openInlineVariant() {
+  const q = currentQuestions[currentIndex];
+  if (!q || !q.variant) return;
+
+  const box = document.getElementById('inlineVariantBox');
+  box.style.display = 'block';
+  document.getElementById('inlineVariantText').textContent = q.variant.question;
+  document.getElementById('inlineVariantExtra').innerHTML = q.extraTable ? `<div class="q-table-box">${q.extraTable}</div>` : '';
+
+  const optContainer = document.getElementById('inlineVariantOptions');
+  const expContainer = document.getElementById('inlineVariantExp');
+  optContainer.innerHTML = '';
+  expContainer.style.display = 'none';
+
+  const nums = ['①', '②', '③', '④'];
+  q.variant.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-num">${nums[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      optContainer.querySelectorAll('button').forEach((b, bIdx) => {
+        b.disabled = true;
+        if (bIdx === q.variant.answer) b.classList.add('correct');
+        else if (bIdx === idx && idx !== q.variant.answer) b.classList.add('wrong');
+      });
+      const ok = idx === q.variant.answer;
+      expContainer.style.display = 'block';
+      expContainer.innerHTML = `
+        <div style="font-weight:700; color:${ok ? 'var(--success)' : 'var(--danger)'}; margin-bottom:6px;">
+          ${ok ? '✓ 변형 문제 정답입니다! 개념을 완벽히 이해하셨습니다.' : `✕ 아쉽습니다! 정답은 ${nums[q.variant.answer]}입니다.`}
+        </div>
+        <div>${q.variant.explanation}</div>
+      `;
+    };
+    optContainer.appendChild(btn);
+  });
+}
+
+function renderOMR() {
+  const grid = document.getElementById('omrGrid');
+  grid.innerHTML = '';
+  let solvedCount = 0;
+
+  currentQuestions.forEach((q, idx) => {
+    const ans = userAnswers[q.id];
+    if (ans !== undefined) solvedCount++;
+
+    const cell = document.createElement('button');
+    cell.className = 'omr-cell';
+    if (idx === currentIndex) cell.classList.add('current');
+    if (ans !== undefined) {
+      cell.classList.add(ans === q.answer ? 'solved-ok' : 'solved-no');
+    }
+    cell.textContent = idx + 1;
+    cell.onclick = () => {
+      currentIndex = idx;
+      renderQuestion();
+    };
+    grid.appendChild(cell);
+  });
+
+  document.getElementById('omrSolvedCount').textContent = `${solvedCount}/${currentQuestions.length} 완료`;
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function finishExam() {
+  if (timerInterval) clearInterval(timerInterval);
+  switchView('stats');
+}
+
+// ============================================================================
+// 오답 노트 & 변형 훈련 뷰
+// ============================================================================
+function renderWrongNotes() {
+  const container = document.getElementById('wrongListContainer');
+  if (wrongNotes.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>현재 저장된 오답 문항이 없습니다 🎉</h3>
+        <p style="margin:8px 0 18px;">모의고사를 풀면서 틀린 문제가 생기면 이곳에 자동으로 등록되어 변형 문제를 풀 수 있습니다.</p>
+        <button class="btn btn-primary" onclick="startExam('mini')">핵심 10문항 풀러 가기</button>
+      </div>
+    `;
+    return;
+  }
+
+  const nums = ['①', '②', '③', '④'];
+  container.innerHTML = '';
+
+  wrongNotes.forEach(item => {
+    const q = QUESTION_BANK.find(x => x.id === item.id);
+    if (!q) return;
+
+    const card = document.createElement('div');
+    card.className = 'wrong-item';
+    card.innerHTML = `
+      <div class="wrong-top">
+        <span class="q-topic">${q.topic}</span>
+        <span style="font-size:0.82rem; color:var(--text-muted);">오답 기록일: ${item.savedAt}</span>
+      </div>
+      <div style="font-weight:700; font-size:1.05rem; margin-bottom:10px;">${q.question}</div>
+      ${q.extraTable ? `<div class="q-table-box">${q.extraTable}</div>` : ''}
+      <div style="font-size:0.9rem; margin-bottom:12px;">
+        <span style="color:var(--danger); font-weight:600;">내 선택: ${nums[item.userSelected]} ${q.options[item.userSelected]}</span><br>
+        <span style="color:var(--success); font-weight:700;">실제 정답: ${nums[q.answer]} ${q.options[q.answer]}</span>
+      </div>
+      <div style="background:#f8fafc; padding:12px 14px; border-radius:8px; font-size:0.9rem; margin-bottom:14px;">
+        <strong>해설:</strong> ${q.explanation}
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-warning" onclick="toggleWrongVariant(${q.id})">🔄 1:1 유사 변형 문제 풀기</button>
+        <button class="btn btn-outline" onclick="removeWrongNote(${q.id})">✓ 복습 완료 (오답 삭제)</button>
+      </div>
+      <div class="variant-box" id="wrong-var-${q.id}" style="display:none;"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleWrongVariant(qId) {
+  const q = QUESTION_BANK.find(x => x.id === qId);
+  const box = document.getElementById(`wrong-var-${qId}`);
+  if (!q || !q.variant) return;
+
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+    return;
+  }
+
+  box.style.display = 'block';
+  const nums = ['①', '②', '③', '④'];
+  box.innerHTML = `
+    <div style="font-weight:700; color:#854d0e; margin-bottom:8px;">[오답 극복 변형 문제]</div>
+    <div style="font-weight:700; margin-bottom:12px;">${q.variant.question}</div>
+    ${q.extraTable ? `<div class="q-table-box">${q.extraTable}</div>` : ''}
+    <div class="options-list" id="wvar-opts-${qId}"></div>
+    <div id="wvar-exp-${qId}" style="display:none; margin-top:12px; background:#fff; padding:12px; border-radius:8px; font-size:0.9rem;"></div>
+  `;
+
+  const optsEl = document.getElementById(`wvar-opts-${qId}`);
+  const expEl = document.getElementById(`wvar-exp-${qId}`);
+
+  q.variant.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-num">${nums[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      optsEl.querySelectorAll('button').forEach((b, bIdx) => {
+        b.disabled = true;
+        if (bIdx === q.variant.answer) b.classList.add('correct');
+        else if (bIdx === idx && idx !== q.variant.answer) b.classList.add('wrong');
+      });
+      const ok = idx === q.variant.answer;
+      expEl.style.display = 'block';
+      expEl.innerHTML = `
+        <div style="font-weight:700; color:${ok ? 'var(--success)' : 'var(--danger)'}; margin-bottom:6px;">
+          ${ok ? '✓ 변형 문제 정답! 이제 오답 목록에서 졸업하셔도 좋습니다.' : `✕ 오답입니다. 정답은 ${nums[q.variant.answer]}입니다.`}
+        </div>
+        <div>${q.variant.explanation}</div>
+      `;
+    };
+    optsEl.appendChild(btn);
+  });
+}
+
+function removeWrongNote(qId) {
+  wrongNotes = wrongNotes.filter(x => x.id !== qId);
+  saveWrongNotes();
+  renderWrongNotes();
+}
+
+function clearWrongNotes() {
+  if (confirm("저장된 오답 노트를 모두 초기화하시겠습니까?")) {
+    wrongNotes = [];
+    saveWrongNotes();
+    renderWrongNotes();
+  }
+}
+
+// ============================================================================
+// 통계 및 합격 예측 뷰
+// ============================================================================
+function renderStats() {
+  const s1Qs = currentQuestions.filter(q => q.subject === 1);
+  const s2Qs = currentQuestions.filter(q => q.subject === 2);
+
+  const s1Ok = s1Qs.filter(q => userAnswers[q.id] === q.answer).length;
+  const s2Ok = s2Qs.filter(q => userAnswers[q.id] === q.answer).length;
+
+  const s1Score = s1Qs.length > 0 ? Math.round((s1Ok / s1Qs.length) * 100) : null;
+  const s2Score = s2Qs.length > 0 ? Math.round((s2Ok / s2Qs.length) * 100) : null;
+
+  document.getElementById('statSub1Score').textContent = s1Score !== null ? `${s1Score} 점` : '- 점';
+  document.getElementById('statSub2Score').textContent = s2Score !== null ? `${s2Score} 점` : '- 점';
+
+  const b1 = document.getElementById('statSub1Badge');
+  const b2 = document.getElementById('statSub2Badge');
+  b1.innerHTML = s1Score !== null
+    ? `<span class="pass-badge ${s1Score >= 40 ? 'pass-ok' : 'pass-no'}">${s1Score >= 40 ? '과락 면제 (40점 이상)' : '과락 위험 (40점 미만)'}</span>`
+    : '';
+  b2.innerHTML = s2Score !== null
+    ? `<span class="pass-badge ${s2Score >= 40 ? 'pass-ok' : 'pass-no'}">${s2Score >= 40 ? '과락 면제 (40점 이상)' : '과락 위험 (40점 미만)'}</span>`
+    : '';
+
+  const totalSolved = Object.keys(userAnswers).length;
+  const passBadge = document.getElementById('statPassBadge');
+
+  if (totalSolved === 0) {
+    document.getElementById('statAvgScore').textContent = '- 점';
+    passBadge.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted);">모의고사를 풀면 합격 여부가 계산됩니다</span>`;
+  } else {
+    const validScores = [s1Score, s2Score].filter(x => x !== null);
+    const avg = Math.round(validScores.reduce((a, b) => a + b, 0) / validScores.length);
+    document.getElementById('statAvgScore').textContent = `${avg} 점`;
+
+    const noFail = validScores.every(sc => sc >= 40);
+    const isPass = noFail && avg >= 60;
+    passBadge.innerHTML = `<span class="pass-badge ${isPass ? 'pass-ok' : 'pass-no'}">${isPass ? '🎉 합격권 예측 (평균 60↑ & 과락없음)' : '⚠️ 불합격 예측 (보완 필요)'}</span>`;
+  }
+
+  // Topic bars
+  const topicMap = {};
+  currentQuestions.forEach(q => {
+    if (!topicMap[q.topic]) topicMap[q.topic] = { total: 0, ok: 0 };
+    topicMap[q.topic].total++;
+    if (userAnswers[q.id] === q.answer) topicMap[q.topic].ok++;
+  });
+
+  const barsContainer = document.getElementById('topicBarsContainer');
+  barsContainer.innerHTML = '';
+
+  if (Object.keys(topicMap).length === 0) {
+    barsContainer.innerHTML = `<p style="color:var(--text-muted);">아직 응시한 문항 데이터가 없습니다.</p>`;
+    return;
+  }
+
+  Object.entries(topicMap).forEach(([topic, data]) => {
+    const pct = Math.round((data.ok / data.total) * 100);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">
+        <span>${topic}</span>
+        <span>${data.ok} / ${data.total} (${pct}%)</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%; background:${pct >= 60 ? '#2563eb' : '#ef4444'};"></div>
+      </div>
+    `;
+    barsContainer.appendChild(row);
+  });
+}
+
+// 초기 실행
+saveWrongNotes();
+</script>
+</body>
+</html>
